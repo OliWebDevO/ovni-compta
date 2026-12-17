@@ -25,9 +25,13 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setIsLoading(false);
   }, []);
 
+  // Initial load: state is set in the promise callback, not synchronously in the effect
   useEffect(() => {
-    refreshUser();
-  }, [refreshUser]);
+    getCurrentUser().then(({ data }) => {
+      setUser(data);
+      setIsLoading(false);
+    });
+  }, []);
 
   const value = useMemo(() => ({ user, isLoading, refreshUser }), [user, isLoading, refreshUser]);
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/contexts/UserContext';
 import { Loader2, ShieldAlert } from 'lucide-react';
@@ -12,22 +12,11 @@ export default function AdminLayout({
 }) {
   const router = useRouter();
   const { user, isLoading: isUserLoading } = useUser();
-  const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+  // null while loading or redirecting to login
+  const isAuthorized = isUserLoading || !user ? null : user.role === 'admin';
 
   useEffect(() => {
-    if (isUserLoading) return;
-
-    if (!user) {
-      router.push('/login');
-      return;
-    }
-
-    if (user.role !== 'admin') {
-      setIsAuthorized(false);
-      return;
-    }
-
-    setIsAuthorized(true);
+    if (!isUserLoading && !user) router.push('/login');
   }, [user, isUserLoading, router]);
 
   // Loading state
@@ -48,7 +37,7 @@ export default function AdminLayout({
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Accès refusé</h1>
         <p className="text-muted-foreground mb-6 max-w-md">
-          Vous n'avez pas les permissions nécessaires pour accéder à cette section.
+          Vous n&apos;avez pas les permissions nécessaires pour accéder à cette section.
           Seuls les administrateurs peuvent y accéder.
         </p>
         <button

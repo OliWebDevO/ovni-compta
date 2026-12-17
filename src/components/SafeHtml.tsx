@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import DOMPurify, { type Config } from 'dompurify';
 
 // Configuration for DOMPurify
@@ -54,15 +55,12 @@ interface SafeHtmlProps {
  * Prevents XSS attacks while allowing basic formatting
  */
 export function SafeHtml({ html, className, as: Component = 'span', format = false }: SafeHtmlProps) {
-  const [sanitizedHtml, setSanitizedHtml] = useState<string>('');
-
-  useEffect(() => {
-    if (format) {
-      setSanitizedHtml(formatAndSanitize(html));
-    } else {
-      setSanitizedHtml(DOMPurify.sanitize(html, SANITIZE_CONFIG));
-    }
-  }, [html, format]);
+  // Sanitized in the browser only (empty until mounted, as before)
+  const isMounted = useIsMounted();
+  const sanitizedHtml = useMemo(() => {
+    if (!isMounted) return '';
+    return format ? formatAndSanitize(html) : DOMPurify.sanitize(html, SANITIZE_CONFIG);
+  }, [isMounted, html, format]);
 
   // During SSR, show plain text
   if (typeof window === 'undefined') {
@@ -82,15 +80,12 @@ export function SafeHtml({ html, className, as: Component = 'span', format = fal
  * Returns a sanitized HTML string that can be used with dangerouslySetInnerHTML
  */
 export function useSafeHtml(html: string, format: boolean = false): string {
-  const [sanitizedHtml, setSanitizedHtml] = useState<string>('');
-
-  useEffect(() => {
-    if (format) {
-      setSanitizedHtml(formatAndSanitize(html));
-    } else {
-      setSanitizedHtml(DOMPurify.sanitize(html, SANITIZE_CONFIG));
-    }
-  }, [html, format]);
+  // Sanitized in the browser only (empty until mounted, as before)
+  const isMounted = useIsMounted();
+  const sanitizedHtml = useMemo(() => {
+    if (!isMounted) return '';
+    return format ? formatAndSanitize(html) : DOMPurify.sanitize(html, SANITIZE_CONFIG);
+  }, [isMounted, html, format]);
 
   return sanitizedHtml;
 }

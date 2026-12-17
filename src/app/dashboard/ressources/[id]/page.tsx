@@ -609,7 +609,7 @@ export default function RessourceDetailPage() {
         <Card className="p-16 text-center bg-gradient-to-br from-gray-50 to-slate-50">
           <FileText className="h-20 w-20 mx-auto text-gray-300 mb-6" />
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Ressource introuvable</h2>
-          <p className="text-gray-500 mb-8">Cette ressource n'existe pas ou a été supprimée.</p>
+          <p className="text-gray-500 mb-8">Cette ressource n&apos;existe pas ou a été supprimée.</p>
           <Button asChild size="lg" className="bg-gradient-to-r from-rose-500 to-pink-600">
             <Link href="/dashboard/ressources">
               <BookOpen className="h-4 w-4 mr-2" />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import {
   Card,
   CardContent,
@@ -96,7 +97,7 @@ const activityLog = [
 
 export default function AdminPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const [isLoading, setIsLoading] = useState(true);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [transactionsCount, setTransactionsCount] = useState(0);
@@ -113,7 +114,6 @@ export default function AdminPage() {
 
   // Fetch data and prevent hydration mismatch
   useEffect(() => {
-    setIsMounted(true);
 
     async function fetchData() {
       const [usersRes, txRes, artistesRes, projetsRes] = await Promise.all([

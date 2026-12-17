@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useState, useEffect } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { BottomNav } from '@/components/layout/BottomNav';
@@ -187,14 +188,9 @@ function DashboardLayoutInner({
 }) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const { user, isLoading } = useUser();
   const [entityNames, setEntityNames] = useState<Record<string, string>>({});
-
-  // Prevent hydration mismatch
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   // Fetch entity names for UUID segments
   useEffect(() => {

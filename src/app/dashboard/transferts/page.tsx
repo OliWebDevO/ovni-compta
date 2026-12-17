@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import {
   Card,
   CardContent,
@@ -72,7 +73,7 @@ export default function TransfertsPage() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editingTransfert, setEditingTransfert] = useState<TransfertWithRelations | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const [isLoading, setIsLoading] = useState(true);
   const [transferts, setTransferts] = useState<TransfertWithRelations[]>([]);
   const [artistes, setArtistes] = useState<ArtisteWithStats[]>([]);
@@ -102,7 +103,6 @@ export default function TransfertsPage() {
 
   // Fetch data and prevent hydration mismatch
   useEffect(() => {
-    setIsMounted(true);
 
     async function fetchData() {
       const [transfertsRes, artistesRes, projetsRes] = await Promise.all([

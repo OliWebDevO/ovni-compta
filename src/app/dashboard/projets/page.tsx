@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import Link from 'next/link';
 import {
   Card,
@@ -54,7 +55,7 @@ export default function ProjetsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatut, setFilterStatut] = useState<string>('all');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [projets, setProjets] = useState<ProjetWithStats[]>([]);
@@ -116,7 +117,6 @@ export default function ProjetsPage() {
 
   // Fetch data and prevent hydration mismatch
   useEffect(() => {
-    setIsMounted(true);
 
     async function fetchData() {
       const [projetsRes, artistesRes] = await Promise.all([

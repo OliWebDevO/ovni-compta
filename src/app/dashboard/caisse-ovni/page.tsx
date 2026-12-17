@@ -226,7 +226,7 @@ export default function CaisseOvniPage() {
                 <DialogHeader>
                   <DialogTitle>Nouvelle transaction ASBL</DialogTitle>
                   <DialogDescription>
-                    Ajouter une transaction à la caisse de l'ASBL
+                    Ajouter une transaction à la caisse de l&apos;ASBL
                   </DialogDescription>
                 </DialogHeader>
 

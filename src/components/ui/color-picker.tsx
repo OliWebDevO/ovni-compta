@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
@@ -23,9 +23,12 @@ export function ColorPicker({ value, onChange, label, className }: ColorPickerPr
   const [hexInput, setHexInput] = useState(value);
   const nativeInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // Follow the value when the parent changes it (adjusted during render, no effect)
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
     setHexInput(value);
-  }, [value]);
+  }
 
   const handleHexChange = useCallback(
     (input: string) => {

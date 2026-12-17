@@ -142,7 +142,7 @@ export function BottomNav({ userRole }: BottomNavProps) {
         <div className="mx-4 mb-2 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-slate-50">
-            <span className="font-semibold text-gray-700">Plus d'options</span>
+            <span className="font-semibold text-gray-700">Plus d&apos;options</span>
             <button
               onClick={() => setShowMore(false)}
               className="p-1.5 rounded-full hover:bg-gray-100 transition-colors"

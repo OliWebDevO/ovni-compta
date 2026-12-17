@@ -368,7 +368,7 @@ export default function RessourcesPage() {
               <h2 className="text-lg font-semibold text-gray-900">
                 {allFilteredRessources.length} résultat{allFilteredRessources.length !== 1 ? 's' : ''}
               </h2>
-              <p className="text-sm text-gray-500">pour "{searchQuery}"</p>
+              <p className="text-sm text-gray-500">pour &quot;{searchQuery}&quot;</p>
             </div>
           </div>
           {allFilteredRessources.length > 0 ? (
@@ -381,7 +381,7 @@ export default function RessourcesPage() {
             <Card className="p-12 text-center bg-gradient-to-br from-gray-50 to-slate-50 border-gray-100">
               <Search className="h-16 w-16 mx-auto text-gray-300 mb-4" />
               <p className="text-gray-500 text-lg">Aucune ressource trouvée</p>
-              <p className="text-gray-400 text-sm mt-1">Essayez d'autres mots-clés</p>
+              <p className="text-gray-400 text-sm mt-1">Essayez d&apos;autres mots-clés</p>
             </Card>
           )}
         </div>

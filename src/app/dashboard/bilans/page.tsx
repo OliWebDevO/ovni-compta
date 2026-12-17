@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { useIsMounted } from '@/hooks/use-is-mounted';
 import {
   Card,
   CardContent,
@@ -80,7 +81,7 @@ import {
 export default function BilansPage() {
   const [selectedYear, setSelectedYear] = useState<string>(new Date().getFullYear().toString());
   const chartsRef = useRef<HTMLDivElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useIsMounted();
   const [isLoading, setIsLoading] = useState(true);
   const [bilansAnnuels, setBilansAnnuels] = useState<BilanAnnuel[]>([]);
   const [bilansMensuels, setBilansMensuels] = useState<BilanMensuel[]>([]);
@@ -90,7 +91,6 @@ export default function BilansPage() {
 
   // Fetch data and prevent hydration mismatch
   useEffect(() => {
-    setIsMounted(true);
 
     async function fetchData() {
       const currentYear = new Date().getFullYear();

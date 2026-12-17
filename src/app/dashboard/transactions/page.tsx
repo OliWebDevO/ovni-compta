@@ -96,10 +96,13 @@ export default function TransactionsPage() {
     fetchData();
   }, []);
 
-  // Reset display count when filters change
-  useEffect(() => {
+  // Reset display count when filters change (adjusted during render, no effect)
+  const filterKey = `${searchTerm}|${filterType}|${filterArtiste}|${filterProjet}`;
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
+  if (filterKey !== prevFilterKey) {
+    setPrevFilterKey(filterKey);
     setDisplayCount(ITEMS_PER_PAGE);
-  }, [searchTerm, filterType, filterArtiste, filterProjet]);
+  }
 
   // Load more function
   const loadMore = useCallback(() => {
